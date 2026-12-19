@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BÂTI EXPRESS - Lomé</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-50">
+<header class="bg-orange-600 text-white p-4 flex justify-between"><b>🏗️ BÂTI EXPRESS</b><span>Lomé • Togo</span></header>
+<section class="p-5 bg-orange-500 text-white text-center"><h1 class="text-3xl font-black">Ton artisan arrive vite.</h1><p>Maçonnerie • Plomberie • Électricité • Peinture • Carrelage</p>
+<a href="#devis" class="inline-block bg-white text-orange-600 px-4 py-2 rounded-full font-bold mt-3">Demander un devis ➜</a></section>
+<section class="p-4"><h2 class="font-bold text-xl">🛠️ Services</h2><div id="list" class="grid gap-3 mt-3"></div></section><section id="devis" class="p-4 bg-white m-4 rounded-2xl shadow">
+<h2 class="font-bold text-xl">📋 Demande de devis / Commande</h2>
+<input id="nom" placeholder="Ton nom" class="w-full border p-3 rounded-xl mt-3">
+<input id="tel" placeholder="Ton téléphone" class="w-full border p-3 rounded-xl mt-2">
+<select id="zone" class="w-full border p-3 rounded-xl mt-2"><option>Agoè</option><option>Bè</option><option>Hedzranawoe</option><option>Adidogomé</option><option>Autre - Lomé</option></select>
+<select id="service" class="w-full border p-3 rounded-xl mt-2"></select>
+<textarea id="detail" placeholder="Décris ton besoin..." class="w-full border p-3 rounded-xl mt-2"></textarea>
+<select id="pay" class="w-full border p-3 rounded-xl mt-2"><option>Flooz</option><option>T-Money</option><option>Espèces</option></select>
+<button onclick="commander()" class="w-full bg-orange-600 text-white py-3 rounded-xl font-bold mt-3">✅ Commander sur WhatsApp</button>
+<p id="msg" class="text-center text-green-600 font-bold mt-2"></p></section>
+<footer class="bg-black text-white p-5 text-center text-sm">BÂTI EXPRESS • Lomé, Togo • © 2026</footer>
+<script>
+const services=[["🧱 Maçonnerie","15 000 F"],["🔧 Plomberie","8 000 F"],["⚡ Électricité","10 000 F"],["🎨 Peinture","2 500 F / m²"],["🧩 Carrelage","4 000 F / m²"],["🏠 Toiture","25 000 F"]];
+document.getElementById('list').innerHTML=services.map(s=>`<div class="bg-white p-4 rounded-2xl shadow"><b>${s[0]}</b> - <b class="text-orange-600">${s[1]}</b><br><button onclick="choisir('${s[0]}')" class="mt-2 bg-orange-600 text-white px-4 py-2 rounded-full text-sm w-full">Commander</button></div>`).join('');
+document.getElementById('service').innerHTML=services.map(s=>`<option>${s[0]}</option>`).join('');
+function choisir(s){document.getElementById('service').value=s;document.getElementById('devis').scrollIntoView({behavior:'smooth'});}
+function commander(){let n=document.getElementById('nom').value,t=document.getElementById('tel').value;if(!n||!t){alert('Mets ton nom et téléphone');return;}let txt=`Bonjour BÂTI EXPRESS ! Nom: ${n} Tel: ${t} Zone: ${document.getElementById('zone').value} Service: ${document.getElementById('service').value} Détail: ${document.getElementById('detail').value} Paiement: ${document.getElementById('pay').value}`;document.getElementById('msg').innerText="✅ On ouvre WhatsApp...";setTimeout(()=>{window.open(`https://wa.me/22890000000?text=${encodeURIComponent(txt)}`,'_blank')},800);}
+</script></body></html>
