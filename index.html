@@ -54,9 +54,9 @@
 <option>Carrelage - 14 000 F</option>
 <option>Climatisation - 18 000 F</option>
 <option>Ciment CIMTOGO 50kg - 4 200 F</option>
-<option>Sable - 25 000 F / voyage</option>
-<option>Gravier - 30 000 F / voyage</option>
-<option>Fer à béton - 4 500 F</option>
+<option>Sable - 70000 F / voyage</option>
+<option>Gravier - 75000 F / voyage</option>
+<option>Fer à béton - 5200 F</option>
 <option>Briques - 350 F / pièce</option>
 <option>Tôles - 6 500 F</option>
 </select>
@@ -70,7 +70,8 @@
 
 <script>
 const services=[
-["🧱","Maçonnerie","15 000 F"],["🔧","Plomberie","8 000 F"],["⚡","Électricité","10 000 F"],["🎨","Peinture","12 000 F"],["🧩","Carrelage","14 000 F"],["❄️","Climatisation","18 000 F"]];
+["🧱","Maçonnerie","15 000 F"],["🔧","Plomberie","15000 F"],["⚡","Électricité","10 000 F"],["🎨","Peinture","15000 F"],["🧩","Carrelage","25000 F"],["❄️","Climatisation","18 000 F"]];
+[⚪⬜ staffeur "," 20000f
 const mats=[
 ["Ciment CIMTOGO 50kg","4 200 F"],["Sable","25 000 F"],["Gravier","30 000 F"],["Fer à béton","4 500 F"],["Briques","350 F"],["Tôles","6 500 F"]];
 document.getElementById('services').innerHTML=services.map(s=>`<div class="bg-white p-4 rounded-xl shadow text-center"><div class="text-3xl">${s[0]}</div><div class="font-bold mt-1">${s[1]}</div><div class="text-orange-600 font-black">${s[2]}</div></div>`).join('');
